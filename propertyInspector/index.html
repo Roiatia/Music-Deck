@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Music Deck</title>
+<style>
+  body { margin: 8px; background: #2d2d2d; color: #ddd; font: 13px "Segoe UI", Arial; }
+  h2 { margin: 4px 0 6px; font-size: 13px; }
+  summary { margin: 14px 0 6px; font-weight: bold; cursor: pointer; }
+  label { display: flex; align-items: center; min-height: 28px; max-width: 420px; }
+  label > span { flex: 0 0 150px; }
+  select, input[type="range"], input[type="text"] { flex: 1; min-width: 0; }
+  select, button, input[type="text"] { padding: 3px 6px; border: 1px solid #666; border-radius: 3px; background: #1f1f1f; color: #ddd; font: inherit; }
+  input[type="color"] { width: 48px; height: 24px; padding: 0; border: 1px solid #666; background: none; }
+  button { margin-top: 6px; }
+  output { width: 32px; text-align: right; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid #1ed760; outline-offset: 1px; }
+</style>
+
+<!-- data-for: the actions a setting applies to. data-theme: the shared color shown while the key has none of its own. -->
+<form id="key">
+  <label id="widgetRow" hidden><span>Shows</span>
+    <select id="widget">
+      <option value="">Choose...</option>
+      <optgroup label="Music">
+        <option value="artwork">Album Artwork</option>
+        <option value="title">Track Title</option>
+        <option value="artist">Artist</option>
+        <option value="album">Album</option>
+        <option value="timeline">Timeline</option>
+        <option value="elapsed">Elapsed Time</option>
+        <option value="remaining">Remaining Time</option>
+        <option value="total">Total Time</option>
+        <option value="nowplaying">Now Playing</option>
+        <option value="status">Playback Status</option>
+        <option value="source">Music App</option>
+      </optgroup>
+      <optgroup label="Buttons">
+        <option value="playpause">Play / Pause</option>
+        <option value="previous">Previous</option>
+        <option value="next">Next</option>
+        <option value="stop">Stop</option>
+        <option value="shuffle">Shuffle</option>
+        <option value="repeat">Repeat</option>
+        <option value="seekback">Seek Backward</option>
+        <option value="seekforward">Seek Forward</option>
+        <option value="volumedown">Volume Down</option>
+        <option value="volumeup">Volume Up</option>
+        <option value="mute">Mute</option>
+      </optgroup>
+      <optgroup label="Your own">
+        <option value="text">Custom Text</option>
+        <option value="image">Custom Image</option>
+      </optgroup>
+    </select></label>
+  <h2 id="heading">This key</h2>
+  <label data-for="text"><span>Text</span><input type="text" name="content" maxlength="300"></label>
+  <label data-for="image"><span>Image file</span><input type="text" name="image" placeholder="C:\Pictures\image.png"></label>
+  <label data-for="image"><span></span><input type="file" id="browse" accept="image/png,image/jpeg,image/bmp,image/gif" aria-label="Browse for an image"></label>
+  <label data-for="artwork image"><span>Picture</span>
+    <select name="fit">
+      <option value="">Fill the keys</option>
+      <option value="contain">Show all of it</option>
+      <option value="blur">Show all, blurred behind</option>
+    </select></label>
+  <label data-for="artwork image timeline"><span>Hidden behind gaps</span>
+    <input type="range" name="gap" min="0" max="80" step="4" data-default="0"><output></output></label>
+  <label data-for="title artist album source status elapsed remaining total text"><span>Largest text size</span>
+    <input type="range" name="maxSize" min="14" max="60" step="2" data-default="40"><output></output></label>
+  <label data-for="title artist album source status elapsed remaining total text"><span>Alignment</span>
+    <select name="align">
+      <option value="">Center</option>
+      <option value="left">Left</option>
+      <option value="right">Right</option>
+    </select></label>
+  <label data-for="title artist album source status elapsed remaining total text"><span>Bold</span><input type="checkbox" name="bold"></label>
+  <label data-for="title artist album text"><span>Scroll long text</span><input type="checkbox" name="scroll"></label>
+  <label data-for="timeline"><span>Right side shows</span>
+    <select name="end">
+      <option value="">Total time</option>
+      <option value="remaining">Remaining time</option>
+    </select></label>
+  <label data-for="seekback seekforward"><span>Seconds per press</span>
+    <input type="range" name="step" min="5" max="60" step="5" data-default="10"><output></output></label>
+  <label data-for="volumedown volumeup"><span>Percent per press</span>
+    <input type="range" name="step" min="1" max="20" data-default="5"><output></output></label>
+  <label><span>Background</span><input type="color" name="background" data-theme="background"></label>
+  <label data-for="title elapsed remaining total text timeline nowplaying previous next stop shuffle repeat seekback seekforward volumedown volumeup mute"><span>Color</span><input type="color" name="text" data-theme="text"></label>
+  <label data-for="artist album source status"><span>Color</span><input type="color" name="text" data-theme="muted"></label>
+  <label data-for="shuffle repeat mute"><span>Color when on</span><input type="color" name="accent" data-theme="accent"></label>
+  <label data-for="playpause"><span>Color</span><input type="color" name="accent" data-theme="accent"></label>
+  <label data-for="timeline nowplaying"><span>Accent</span><input type="color" name="accent" data-theme="accent"></label>
+  <button type="button" id="resetKey">Reset this key</button>
+</form>
+
+<details open>
+  <summary>All Music Deck keys</summary>
+  <form id="theme">
+    <label><span>Music app</span><select name="player"></select></label>
+    <label><span>Key style</span>
+      <select name="style"><option value="flat">Flat</option><option value="glass">Glass</option></select></label>
+    <label><span>Colors from the cover</span><input type="checkbox" name="autoColors"></label>
+    <label><span>Font</span>
+      <select name="font"><option>Arial</option><option>Calibri</option><option>Segoe UI</option><option>Times New Roman</option></select></label>
+    <label><span>Scrolling text</span>
+      <select name="scrollFps"><option value="10">Light on the computer</option><option value="20">Smooth</option><option value="30">Smoothest</option></select></label>
+    <label><span>Background</span><input type="color" name="background"></label>
+    <label><span>Main text</span><input type="color" name="text"></label>
+    <label><span>Secondary text</span><input type="color" name="muted"></label>
+    <label><span>Accent</span><input type="color" name="accent"></label>
+    <button type="button" id="resetTheme">Reset shared look</button>
+  </form>
+</details>
+<details open>
+  <summary>Designs</summary>
+  <form id="designs">
+    <label><span>Design</span><select id="design"></select></label>
+    <button type="button" data-request="apply">Apply</button>
+    <button type="button" data-request="export">Export to Downloads</button>
+    <button type="button" data-request="remove" id="remove">Delete</button>
+    <label><span>Save this page as</span><input type="text" id="designName" maxlength="60"></label>
+    <button type="button" id="save">Save</button>
+    <label><span>Import a design</span><input type="file" id="import" accept=".json,application/json"></label>
+    <p id="message" role="status"></p>
+  </form>
+</details>
+<script src="index.js"></script>
+</html>

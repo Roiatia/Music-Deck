@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Music Deck design",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "name"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "theme"
+      ]
+    },
+    {
+      "required": [
+        "layout"
+      ]
+    }
+  ],
+  "properties": {
+    "format": {
+      "const": "music-deck"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "muted": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "font": {
+          "enum": [
+            "Arial",
+            "Calibri",
+            "Segoe UI",
+            "Times New Roman"
+          ]
+        },
+        "scrollFps": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 30
+        },
+        "style": {
+          "enum": [
+            "flat",
+            "glass"
+          ]
+        },
+        "autoColors": {
+          "type": "boolean"
+        }
+      }
+    },
+    "layout": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "required": [
+          "x",
+          "y",
+          "widget"
+        ],
+        "properties": {
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 127,
+            "description": "Column, from the left"
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 127,
+            "description": "Row, from the top"
+          },
+          "widget": {
+            "enum": [
+              "artwork",
+              "title",
+              "artist",
+              "album",
+              "timeline",
+              "elapsed",
+              "remaining",
+              "total",
+              "nowplaying",
+              "status",
+              "source",
+              "playpause",
+              "previous",
+              "next",
+              "stop",
+              "shuffle",
+              "repeat",
+              "seekback",
+              "seekforward",
+              "volumedown",
+              "volumeup",
+              "mute",
+              "text",
+              "image"
+            ]
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "background": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "text": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "maxSize": {
+                "type": "integer",
+                "minimum": 14,
+                "maximum": 60
+              },
+              "bold": {
+                "type": "boolean"
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              },
+              "fit": {
+                "enum": [
+                  "cover",
+                  "contain",
+                  "blur"
+                ]
+              },
+              "gap": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 80
+              },
+              "end": {
+                "enum": [
+                  "total",
+                  "remaining"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              },
+              "scroll": {
+                "type": "boolean"
+              },
+              "content": {
+                "type": "string",
+                "maxLength": 300
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

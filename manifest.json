@@ -1,0 +1,450 @@
+{
+  "SDKVersion": 1,
+  "Name": "Music Deck",
+  "Author": "Roi",
+  "Version": "1.0.0",
+  "Description": "Customizable music dashboard",
+  "Category": "Music Deck",
+  "Icon": "static/icon.png",
+  "CategoryIcon": "static/icon.png",
+  "CodePathWin": "plugin/index.mjs",
+  "Nodejs": {
+    "Version": "20"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "3.10.188.226"
+  },
+  "Actions": [
+    {
+      "UUID": "com.roi.musicdeck.tile",
+      "Name": "Music Deck Tile",
+      "Tooltip": "Shows whatever you choose. Put it on many keys, then apply a layout.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.artwork",
+      "Name": "Album Artwork",
+      "Tooltip": "Place on neighbouring keys to spread one cover across them.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.title",
+      "Name": "Track Title",
+      "Tooltip": "Place on neighbouring keys for wider text.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.artist",
+      "Name": "Artist",
+      "Tooltip": "Place on neighbouring keys for wider text.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.album",
+      "Name": "Album",
+      "Tooltip": "Place on neighbouring keys for wider text.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.timeline",
+      "Name": "Timeline",
+      "Tooltip": "Elapsed time, total time and progress. Place on two neighbouring keys.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.nowplaying",
+      "Name": "Now Playing",
+      "Tooltip": "Title, artist and time on one key.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.elapsed",
+      "Name": "Elapsed Time",
+      "Tooltip": "Time played so far.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.remaining",
+      "Name": "Remaining Time",
+      "Tooltip": "Time left in the track.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.total",
+      "Name": "Total Time",
+      "Tooltip": "Length of the track.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.status",
+      "Name": "Playback Status",
+      "Tooltip": "Playing, paused or stopped.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.source",
+      "Name": "Music App",
+      "Tooltip": "Name of the app that plays.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.text",
+      "Name": "Custom Text",
+      "Tooltip": "Your own text. Left empty, it is a plain tile in your style.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.image",
+      "Name": "Custom Image",
+      "Tooltip": "Your own picture, across neighbouring keys.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.previous",
+      "Name": "Previous",
+      "Tooltip": "Previous track.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.playpause",
+      "Name": "Play / Pause",
+      "Tooltip": "Plays or pauses the active music app.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.next",
+      "Name": "Next",
+      "Tooltip": "Next track.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.seekback",
+      "Name": "Seek Backward",
+      "Tooltip": "Jumps back in the track.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.seekforward",
+      "Name": "Seek Forward",
+      "Tooltip": "Jumps ahead in the track.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.shuffle",
+      "Name": "Shuffle",
+      "Tooltip": "Turns shuffle on or off.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.repeat",
+      "Name": "Repeat",
+      "Tooltip": "Switches between off, all and one.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.stop",
+      "Name": "Stop",
+      "Tooltip": "Stops the music app.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.volumedown",
+      "Name": "Volume Down",
+      "Tooltip": "Lowers the Windows volume.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.volumeup",
+      "Name": "Volume Up",
+      "Tooltip": "Raises the Windows volume.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.roi.musicdeck.mute",
+      "Name": "Mute",
+      "Tooltip": "Mutes or unmutes Windows.",
+      "Icon": "static/icon.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "States": [
+        {
+          "Image": "static/key.png"
+        }
+      ]
+    }
+  ]
+}
