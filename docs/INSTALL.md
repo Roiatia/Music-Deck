@@ -4,7 +4,7 @@ Needs Windows 10 (version 1903) or 11 and fifine Control Deck. Tested only with 
 
 ## Install or update
 
-1. Extract the whole zip to a folder. Opening it is not enough.
+1. [Download](https://github.com/Roiatia/Music-Deck/releases/latest) `music-deck-<version>.zip` and extract all of it to a folder. Opening it is not enough.
 2. Quit fifine Control Deck: right-click its tray icon, next to the clock, and choose to exit. Closing the window is not enough.
 3. Double-click **Install Music Deck**.
 4. Wait for "Installed", then start fifine Control Deck.

@@ -6,7 +6,7 @@
 
 ## התקנה או עדכון
 
-1. חלצו את כל קובץ ה-zip לתיקייה. לא מספיק לפתוח אותו.
+1. [הורידו](https://github.com/Roiatia/Music-Deck/releases/latest) את `music-deck-<version>.zip` וחלצו את כולו לתיקייה. לא מספיק לפתוח אותו.
 2. סגרו לגמרי את Control Deck: לחצו לחיצה ימנית על האייקון שלו ליד השעון ובחרו ביציאה. סגירת החלון לא מספיקה.
 3. לחצו לחיצה כפולה על **Install Music Deck**.
 4. חכו להודעה Installed והפעילו את Control Deck.

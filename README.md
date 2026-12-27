@@ -2,6 +2,8 @@
 
 A customizable music dashboard plugin for the FIFINE D6 (fifine Control Deck / StreamDock).
 
+**[Download the latest version](https://github.com/Roiatia/Music-Deck/releases/latest)** | [Installation guide](docs/INSTALL.md) | [מדריך התקנה בעברית](docs/INSTALL.he.md)
+
 ![Music Deck on a 5 x 3 page: artist and scrolling title, a progress bar over two keys, the album cover over six keys, and playback buttons](docs/images/dashboard.gif)
 
 Tested on one FIFINE D6. Other devices are untested. It shows and controls whatever plays in Windows (Spotify, browsers and other apps that report to Windows).
@@ -9,7 +11,10 @@ See [the compatibility report](docs/COMPATIBILITY.md).
 
 ## Install
 
-Follow the installation guide: [English](docs/INSTALL.md) | [עברית](docs/INSTALL.he.md). You need the release zip, `music-deck-<version>.zip`, and no other software.
+1. [Download](https://github.com/Roiatia/Music-Deck/releases/latest) `music-deck-<version>.zip`, listed under **Assets**. Not "Source code".
+2. Extract it, quit Control Deck from its tray icon and double-click **Install Music Deck**.
+
+The full guide: [English](docs/INSTALL.md) | [עברית](docs/INSTALL.he.md).
 
 ## Actions
 
