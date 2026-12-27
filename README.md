@@ -2,6 +2,8 @@
 
 A customizable music dashboard plugin for the FIFINE D6 (fifine Control Deck / StreamDock).
 
+![Music Deck on a 5 x 3 page: artist and scrolling title, a progress bar over two keys, the album cover over six keys, and playback buttons](docs/images/dashboard.png)
+
 Tested on one FIFINE D6. Other devices are untested. It shows and controls whatever plays in Windows (Spotify, browsers and other apps that report to Windows).
 See [the compatibility report](docs/COMPATIBILITY.md).
 
