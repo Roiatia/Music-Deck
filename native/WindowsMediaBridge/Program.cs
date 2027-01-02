@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -23,6 +24,9 @@ using Session = Windows.Media.Control.GlobalSystemMediaTransportControlsSession;
 static class Program
 {
     const int MaxArtwork = 512;
+    const int PatienceMs = 2000;
+    const int ArtworkPatienceMs = 1000; // less than PatienceMs, so the title still shows
+    const int RetryMs = 5000;
 
     static readonly AutoResetEvent Wake = new AutoResetEvent(true);
     static volatile bool sessionsDirty = true;
@@ -32,7 +36,8 @@ static class Program
 
     // shortcut: two sessions of one app (e.g. two browser windows) share an id and only the first is shown,
     // give sessions their own key when someone needs both.
-    static readonly Dictionary<string, Dictionary<string, object>> Media = new Dictionary<string, Dictionary<string, object>>();
+    // Replaced, never cleared: a late answer then lands in the old one.
+    static ConcurrentDictionary<string, Dictionary<string, object>> media = new ConcurrentDictionary<string, Dictionary<string, object>>();
 
     static async Task Main()
     {
@@ -42,17 +47,21 @@ static class Program
         new Thread(ReadCommands) { IsBackground = true }.Start();
 
         string last = null;
+        var silent = new HashSet<Session>(); // did not answer; left out until the next retry
         while (true)
         {
             Wake.WaitOne();
             Thread.Sleep(50); // one track change raises several events
             if (sessionsDirty) { sessionsDirty = false; Subscribe(manager); }
-            if (mediaDirty) { mediaDirty = false; Media.Clear(); }
+            if (mediaDirty) { mediaDirty = false; media = new ConcurrentDictionary<string, Dictionary<string, object>>(); silent.Clear(); }
 
             var list = new List<object>();
             foreach (var session in sessions)
             {
-                try { list.Add(await Describe(session)); }
+                if (silent.Contains(session)) continue;
+                var known = media;
+                try { list.Add(await Soon(() => Describe(session, known), PatienceMs)); }
+                catch (TimeoutException) { silent.Add(session); Console.Error.WriteLine("session skipped: no answer"); }
                 catch (Exception e) { Console.Error.WriteLine("session skipped: " + e.GetType().Name); } // the app may close at any moment
             }
             object volume = null;
@@ -96,26 +105,35 @@ static class Program
     static void OnPlayback(Session s, PlaybackInfoChangedEventArgs e) => Wake.Set();
     static void OnTimeline(Session s, TimelinePropertiesChangedEventArgs e) => Wake.Set();
 
-    static async Task<object> Describe(Session session)
+    /// A player that hangs never answers, and must not stop the others. Asks again later.
+    static async Task<object> Soon(Func<Task<object>> ask, int patienceMs)
+    {
+        var answer = Task.Run(ask); // Windows can also block before it returns a task
+        if (await Task.WhenAny(answer, Task.Delay(patienceMs)) == answer) return await answer;
+        _ = Task.Delay(RetryMs).ContinueWith(_ => { mediaDirty = true; Wake.Set(); });
+        throw new TimeoutException();
+    }
+
+    static async Task<object> Describe(Session session, ConcurrentDictionary<string, Dictionary<string, object>> known)
     {
         var id = session.SourceAppUserModelId;
-        if (!Media.TryGetValue(id, out var media))
+        if (!known.TryGetValue(id, out var texts))
         {
             var p = await session.TryGetMediaPropertiesAsync();
-            media = new Dictionary<string, object>
+            texts = new Dictionary<string, object>
             {
                 ["title"] = p.Title ?? "",
                 ["artist"] = p.Artist ?? "",
                 ["album"] = p.AlbumTitle ?? "",
                 ["artwork"] = await ReadArtwork(p.Thumbnail),
             };
-            Media[id] = media;
+            known[id] = texts;
         }
         var playback = session.GetPlaybackInfo();
         var time = session.GetTimelineProperties();
         var controls = playback.Controls;
         var length = (time.EndTime - time.StartTime).TotalMilliseconds;
-        return new Dictionary<string, object>(media)
+        return new Dictionary<string, object>(texts)
         {
             ["id"] = id,
             ["status"] = playback.PlaybackStatus.ToString().ToLowerInvariant(),
@@ -140,9 +158,12 @@ static class Program
         if (thumbnail == null) return null;
         try
         {
-            using (var source = await thumbnail.OpenReadAsync())
-            using (var image = Image.FromStream(source.AsStreamForRead()))
-                return Describe(image);
+            return await Soon(async () =>
+            {
+                using (var source = await thumbnail.OpenReadAsync())
+                using (var image = Image.FromStream(source.AsStreamForRead()))
+                    return Describe(image);
+            }, ArtworkPatienceMs);
         }
         catch (Exception e)
         {
@@ -237,7 +258,7 @@ static class Program
         string line;
         while ((line = input.ReadLine()) != null)
         {
-            try { Run(line).Wait(); }
+            try { if (!Task.Run(() => Run(line)).Wait(PatienceMs)) Console.Error.WriteLine("command timed out"); }
             catch (Exception e) { Console.Error.WriteLine("command failed: " + e.GetBaseException().GetType().Name); }
         }
         Environment.Exit(0);

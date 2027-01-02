@@ -2,7 +2,7 @@
   "SDKVersion": 1,
   "Name": "Music Deck",
   "Author": "Roi",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Description": "Customizable music dashboard",
   "Category": "Music Deck",
   "Icon": "static/icon.png",
